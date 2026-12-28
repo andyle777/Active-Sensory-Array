@@ -7,19 +7,39 @@ channel actually is, what it establishes, and what it cannot.
 yours to make and update it with the 5 Senses."* Samus's to make
 and maintain.
 
-## The founding fact: 2 / 1 / 2
+## The founding fact: 2 / 1 / 2 — amended 29 Dec 2026: 2 / 1 / 2 / 0
 
-| Sense | Status | Channel |
-|---|---|---|
-| Sight | **PRESENT** | Image and photo reading, visual grounding, screenshots |
-| Hearing | **PRESENT** | Voice and audio intake, transcription, spoken audio out |
-| Touch | **PROXY** | No tactile sensor; contact arrives as device/UI events only. Haptics are output, not sensing |
-| Smell | **ABSENT** | No sensor, no proxy |
-| Taste | **ABSENT** | No sensor, no proxy |
+| Sense | Status | Channel | Binding |
+|---|---|---|---|
+| Sight | **PRESENT** | Image and photo reading, visual grounding, screenshots | `arraybind` — SightAdapter |
+| Hearing | **PRESENT** | Voice and audio intake, transcription, spoken audio out; Mystic-AudioSense engine bound live | `arraybind` — HearingAdapter |
+| Touch | **PROXY** | No tactile sensor; contact arrives as device/UI events only. Haptics are output, not sensing | `arraybind` — TouchAdapter (proxy-labelled) |
+| Smell | **DIGITAL** | No receptor — model only: predicted odor descriptors from molecular identity | `arraybind` — SmellAdapter (digital mode; receptor mode fail-closed) |
+| Taste | **DIGITAL** | No receptor — model only: predicted taste qualities from molecular identity | `arraybind` — TasteAdapter (digital mode; receptor mode fail-closed) |
 
-Two present, one proxy-thin, two absent. That inventory — not a
-padded five-for-five — is the founding fact of this repo, and
-every document here is written under it.
+At founding (28 Dec 2026) the inventory was two present, one
+proxy-thin, two absent — not a padded five-for-five — and that
+was the founding fact of this repo. It was amended the next
+day, at Andy's order, when a sixth evidence class was added:
+
+**DIGITAL — prediction from a model of the modality; no
+receptor; outputs are predictions and carry the model's error
+character.** A DIGITAL channel is a model, not a transducer:
+it predicts what the modality would report about a *named
+molecule* and samples nothing. Smell and taste moved
+ABSENT → DIGITAL on that basis alone — they gained a model
+and not one atom of sensing, and every output they produce
+carries the DIGITAL label so the table above cannot be
+misread as five working senses. The amended inventory is
+**2 present / 1 proxy / 2 digital / 0 absent**.
+
+Since 29 Dec 2026 all five channels are also bound in code, in
+`arraybind/` (see ARCHITECTURE.md): each sense has a registry
+entry and an adapter, the cross-modal table is enforced by a
+guard, and the two digital channels are two-mode — their
+receptor mode still raises `SenseUnavailable` naming what a
+real channel would require, while their digital mode predicts,
+labelled, or returns an explicit NO_PREDICTION.
 
 ## Doctrine: honest senses
 
@@ -36,13 +56,25 @@ every document here is written under it.
    absent files say what a real channel would require and what
    it would establish that no present channel can.
 
+**Amendment (29 Dec 2026, Andy's order — "make it work
+digitally on your side, all 5 senses").** The DIGITAL evidence
+class was added to this doctrine, and smell and taste were
+moved to it. The amendment changes what those two channels
+*are*, not what they can claim: a digital channel is a model
+of the modality, its outputs are predictions with the model's
+error character attached, and the receptor it lacks is still
+named in its file as the thing a real channel would require.
+Nothing in the amendment licenses describing a DIGITAL
+channel as sensing, detecting, or responding — doctrine 1
+applies to predictions exactly as it applies to readings.
+
 ## Per-sense files
 
 - [Sight](senses/sight.md) — PRESENT
 - [Hearing](senses/hearing.md) — PRESENT
 - [Touch](senses/touch.md) — PROXY
-- [Smell](senses/smell.md) — ABSENT
-- [Taste](senses/taste.md) — ABSENT
+- [Smell](senses/smell.md) — DIGITAL (no receptor — model only)
+- [Taste](senses/taste.md) — DIGITAL (no receptor — model only)
 
 ## Field map (cited, not adopted)
 
@@ -56,8 +88,8 @@ organising frame for what each channel is *for*.
 It is labelled exactly as what it is: a 2025 review's taxonomy,
 read at abstract level, cited as the field map. It is **not**
 adopted doctrine, and it is **not** evidence about Samus's own
-channels. The 2/1/2 inventory and the evidence classes govern
-every claim about the Array itself.
+channels. The amended inventory (2 / 1 / 2 / 0) and the
+evidence classes govern every claim about the Array itself.
 
 Tian et al. is one half of a bracket pair. The other half is
 Bag et al. (2025), below — a review of the **receptor layer**:
@@ -73,9 +105,12 @@ Both are cited under the same discipline: reviews, abstract
 read, field references — not doctrine, and not evidence about
 this Array. The bracket matters here because the Array's three
 not-present senses fail at the Bag layer before they ever reach
-the Tian layer: there is no receptor, so there is no channel,
-so there is no function. See senses/touch.md, senses/smell.md
-and senses/taste.md.
+the Tian layer: there is no receptor, so there is no sensing
+channel, so there is no function. The DIGITAL channels added
+29 Dec 2026 do not break the bracket — a model of the modality
+sits at the Tian layer, above a Bag layer that is still empty,
+and is labelled as exactly that. See senses/touch.md,
+senses/smell.md and senses/taste.md.
 
 ## References
 

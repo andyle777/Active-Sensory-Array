@@ -37,3 +37,16 @@
 
 - VisGel note: `~/workspace/research_notes/SENSORIUM-VISGEL-2019.md`
   — the cross-modal standard this channel's claims are held to.
+- Awesome-Neuromorphic-Navigation-Resources (BINUCOE,
+  Southeast University; cloned read-only at
+  `~/workspace/active-sensory-array-references/Awesome-Neuromorphic-Navigation-Resources/`,
+  head `d19781d3`) — a curated survey resource list for
+  neuromorphic navigation (companion to Zhang et al., *IEEE
+  Sensors Journal* 2026), whose sensor sections include
+  event-based vision sensors alongside auditory, tactile and
+  olfactory devices. Cited as a field reference for the
+  receptor-layer frontier of machine sight — event cameras
+  transduce change, not frames. Samus's channel takes supplied
+  still images and screenshots; the list is a map of what
+  sight hardware is becoming, not a claim about this channel,
+  whose status and residue are unchanged.

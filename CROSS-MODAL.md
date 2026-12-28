@@ -77,6 +77,26 @@ uncertainty modelling — a distribution of outcomes, not a point
 answer. A translation that publishes its residue is the standard
 every row of this table is held to.
 
+## Enforcement — ArrayBind
+
+This table is enforced in code, not just written down. The
+ArrayBind guard (`arraybind/array.py`, `Array.cross_modal`)
+permits a cross-modal request only for a pairing listed above
+with its operation: vision↔touch TRANSLATION (VisGel),
+sight↔hearing FUSION (OmniVinci), and the ImageBind hub
+BINDING (sight↔hearing). Anything else raises
+`CrossModalNotPaired`, citing doctrine 2. A request involving
+smell or taste raises `SenseUnavailable` instead — an absent
+sense has nothing to translate from or to, and no binding,
+fusion or emergence upgrades an absent sense. Sight↔hearing
+TRANSLATION raises like any other unlisted pairing: it is the
+SPECULATION row, a different operation from the pair's FUSION
+row. A permit is not a translation — every permitted row is
+"PAIRED in the literature; not implemented in the Array" (or
+vendor research), and the permit records exactly that. No
+doctrine changes: the guard implements this table as written,
+and a row moves only under the promotion rule below.
+
 ## Promotion rule
 
 A row moves up a class only on new evidence of the kind the
