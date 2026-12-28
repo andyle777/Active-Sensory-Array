@@ -32,6 +32,24 @@ cannot name its evidence class does not pass stage two.
 Per-sense detail: `senses/*.md`. Translation rules and the full
 table: `CROSS-MODAL.md`.
 
+## The layer under intake: receptors
+
+A channel begins at a receptor — physical hardware that
+transduces the world into a signal. The review literature for
+that layer is Bag et al. (2025), *Advanced Materials*, DOI
+10.1002/adma.202403150: bio-inspired sensory receptors with
+synaptic plasticity, built for energy-efficient AI perception,
+with sensor design, integration and scalability as the named
+open challenges (cited as a reference, abstract read — not
+doctrine, not evidence about this Array).
+
+This is why the not-present senses cannot be declared into the
+model above. Touch, smell and taste have no receptor in Samus's
+intake path; a channel with no receptor delivers no signal, and
+stage one of the pipeline has nothing to admit. Where a sense
+file below says "what a real channel would take," it means a
+receptor first — hardware, not an API call.
+
 ## What each channel is FOR — the four functions
 
 Frame: the output-function taxonomy of Tian et al. (2025),

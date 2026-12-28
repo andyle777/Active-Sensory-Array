@@ -39,6 +39,14 @@ sight). Estate note:
 
 ## What a real channel would take
 
+- A receptor first. The hardware literature is Bag et al.
+  (2025), "Bio-Inspired Sensory Receptors for
+  Artificial-Intelligence Perception," *Advanced Materials*,
+  DOI 10.1002/adma.202403150 — bio-inspired receptors with
+  synaptic plasticity for AI perception, with sensor design,
+  integration and scalability as the open challenges (review,
+  abstract read; cited as reference, not doctrine). A channel
+  is made of a receptor, not an API call.
 - A tactile sensor in the intake path — GelSight-class optical
   sensing, or pressure/temperature arrays — producing signals
   Samus actually receives.

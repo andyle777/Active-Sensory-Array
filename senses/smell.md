@@ -13,6 +13,15 @@ what would end it — nothing more.
 
 ## What a real channel would require
 
+- A receptor first. The hardware literature is Bag et al.
+  (2025), "Bio-Inspired Sensory Receptors for
+  Artificial-Intelligence Perception," *Advanced Materials*,
+  DOI 10.1002/adma.202403150 — bio-inspired receptors with
+  synaptic plasticity for AI perception, with sensor design,
+  integration and scalability as the open challenges (review,
+  abstract read; cited as reference, not doctrine). A channel
+  is made of a receptor, not an API call. An e-nose is exactly
+  such a receptor, or it is nothing.
 - A chemical sensor in the intake path: an electronic nose
   (an array of cross-reactive chemical sensors — metal-oxide or
   conducting-polymer — whose combined response pattern is the

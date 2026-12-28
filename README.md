@@ -59,6 +59,24 @@ adopted doctrine, and it is **not** evidence about Samus's own
 channels. The 2/1/2 inventory and the evidence classes govern
 every claim about the Array itself.
 
+Tian et al. is one half of a bracket pair. The other half is
+Bag et al. (2025), below — a review of the **receptor layer**:
+bio-inspired sensory receptors, with synaptic plasticity, that a
+physical channel is actually made of. The pair brackets the
+subject:
+
+- **Bag et al. — the receptor layer:** what a channel is made of.
+- **Tian et al. — the AI-function layer:** what processing does
+  with the data a channel delivers.
+
+Both are cited under the same discipline: reviews, abstract
+read, field references — not doctrine, and not evidence about
+this Array. The bracket matters here because the Array's three
+not-present senses fail at the Bag layer before they ever reach
+the Tian layer: there is no receptor, so there is no channel,
+so there is no function. See senses/touch.md, senses/smell.md
+and senses/taste.md.
+
 ## References
 
 - Tian C Y, Cho Y, Song Y, Park S, Kim I, Cho S Y (2025).
@@ -67,6 +85,15 @@ every claim about the Array itself.
   Manuf.* 7, 042002. DOI: 10.1088/2631-7990/adbd98.
   *(Systematic review of AI for artificial sensory systems across
   the five senses; abstract read, full text behind the journal.)*
+- Bag A, Ghosh G, Sultan M J, et al. (Lee N-E, corresponding
+  author) (2025). "Bio-Inspired Sensory Receptors for
+  Artificial-Intelligence Perception." *Advanced Materials*
+  (published online 3 May 2024). DOI: 10.1002/adma.202403150.
+  Sungkyunkwan University.
+  *(Review of the hardware layer: bio-inspired sensory receptors
+  with synaptic plasticity for energy-efficient AI perception;
+  open challenges named are sensor design, integration and
+  scalability. Abstract read.)*
 - Li Y, Zhu J-Y, Tedrake R, Torralba A (2019). "Connecting Touch
   and Vision via Cross-Modal Prediction." CVPR 2019. The VisGel
   dataset and the vision↔touch translation result. Estate note:
