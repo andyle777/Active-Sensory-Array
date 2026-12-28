@@ -18,13 +18,14 @@ repo rests on.
 | Vision → touch | TRANSLATION | **PAIRED in the literature; not implemented in the Array** | VisGel (Li et al., CVPR 2019): GelSight sensor, ~200 objects, >12,000 touches, >3M paired visual/tactile images; translation holds both directions in that setup. Samus has neither the sensor nor the pairing, so no claim from her sight channel inherits this class. |
 | Touch → vision | TRANSLATION | **PAIRED in the literature; not implemented in the Array** | Same VisGel result, reverse direction. The Array's touch channel is PROXY (device events), which is not the tactile signal VisGel translates. |
 | Sight ↔ hearing | FUSION | **VENDOR RESEARCH — authors' own numbers, independently unverified; not implemented in the Array** | OmniVinci (Ye et al., NVlabs, arXiv 2025): a 9B omni-modal LLM for joint perception of images, video, audio and text. The mechanism is temporal alignment (next section). Central finding, in the authors' words: modalities reinforce one another in both perception and reasoning. Authors' benchmarks against Qwen2.5-Omni: +19.05 DailyOmni, +1.7 MMAR, +3.9 Video-MME, trained on 0.2T tokens against the comparison model's 1.2T. This is the Array's one strongly-evidenced fusion pair — and it is evidence about a vendor model, not about Samus's channels, which do not run it. |
+| Six modalities ↔ each other | BINDING | **PAIRED in the literature; not implemented in the Array** | ImageBind (Girdhar et al., Meta AI, CVPR 2023): six modalities — image, text, audio, depth, thermal, IMU — each encoded by its own encoder trained against image embeddings, so all six meet in a single joint embedding space with no pairwise translation and no joint encoding of a single scene; cross-modal retrieval and zero-shot classification emerge from the shared space. Licence caution: code AND weights are CC-BY-NC 4.0 — non-commercial only; the checkpoint is not in git. |
 | Audio → emotion | INFERENCE | **CONTESTED** | Estate deep-research record behind DOVE-Radiant: leakage in the standard benchmark (DAIC-WOZ), no emotion engine controlled-evaluated, self-scored results circular. Prosody is describable; a feeling read off a voice is a claim this repo will not carry as fact. |
 | Speech ↔ text | TRANSCODING | **DIRECT (channel-internal)** | Transcription and spoken-audio synthesis are transcoding inside the hearing channel, not cross-modal inference. Listed so nobody promotes them into a "translation" result. |
 | Vision → sound / sound → vision | TRANSLATION | **SPECULATION** | No paired dataset and no controlled evaluation in the estate record. Generative demos elsewhere are not evidence about this Array. Note the operation: *generating* sound from vision is translation; the sight↔hearing row above is fusion, a different operation with different evidence. |
 | Smell → anything / anything → smell | — | **ABSENT** | The channel does not exist; there is nothing to translate from or to. |
 | Taste → anything / anything → taste | — | **ABSENT** | Same. |
 
-## Two operations, kept distinct
+## Three operations, kept distinct
 
 **Translation** generates one modality from another: given
 vision, produce the tactile signal (VisGel). Its price of
@@ -50,6 +51,21 @@ exactly the OmniVinci pair — sight and hearing — so fusion is
 the cross-modal operation with real evidence behind it here,
 while translation between them (row six of the table) remains
 speculation.
+
+**Binding** generates neither modality from the other and
+does not jointly encode a scene. Each modality is encoded
+separately into one shared embedding space — in ImageBind,
+every encoder is trained against the image embedding, so the
+image is the hub the other five modalities bind to.
+Retrieval and classification then work across any pair,
+including pairs that never appeared together in training.
+The distinction from fusion: fusion reasons over streams
+that are present together and temporally aligned; binding
+places solitary embeddings in a common space and asks
+nothing about simultaneity. The Array implements neither —
+the row is in the table because the operation set has to
+match the evidence, and binding is the third operation the
+literature actually demonstrates.
 
 ## The VisGel residue, kept on the record
 
