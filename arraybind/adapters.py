@@ -245,6 +245,50 @@ class HearingAdapter(_BaseAdapter):
             residue=self.spec.residue,
         )
 
+    def meaning_preservation_reading(self, audio_ref, transcript,
+                                     word_accuracy, meaning_preserved):
+        """Frame a transcript WITH its meaning-preservation judgement.
+
+        STAGED (estate article upgrade, extension pass, 29 Dec
+        2026; source: GOOGLE-ASR-MEANING-PRESERVATION-2026.md).
+        For speakers who most need ASR, word error rates of
+        20-60% are routine yet communication can still succeed
+        if meaning survives. So this channel's evaluation
+        reports the meaning-preserved judgement (supplied by
+        the judge — Samus, as with the sight adapter's
+        estimates; this adapter contains no ASR judge) ALONGSIDE
+        any word-accuracy figure, never replaced by it: a
+        transcript that communicates is not scored as failing
+        on signal fidelity alone, and a word-perfect transcript
+        that lost the meaning is not scored as passing.
+        """
+        if not isinstance(audio_ref, dict) or not audio_ref.get("source"):
+            raise ValueError("audio reference needs a non-empty 'source'")
+        if not (0.0 <= float(word_accuracy) <= 1.0):
+            raise ValueError("word_accuracy must be within 0.0-1.0")
+        if not isinstance(meaning_preserved, bool):
+            raise ValueError(
+                "meaning_preserved must be an explicit boolean "
+                "judgement — the paired metric is the point; "
+                "omitting it recreates the WER-only report")
+        return SenseReading(
+            sense="hearing",
+            status=self.spec.status,
+            evidence_class="DIRECT",
+            claim=transcript,
+            source=audio_ref["source"],
+            labels={
+                "content": "speech_transcript",
+                "word_accuracy": float(word_accuracy),
+                "meaning_preserved": meaning_preserved,
+                "metric_note": "meaning preservation reported "
+                               "alongside word accuracy (ASR "
+                               "meaning-preservation discipline); "
+                               "neither figure alone is the score",
+            },
+            residue=self.spec.residue,
+        )
+
     def prosody_reading(self, audio_ref, description):
         """Describe prosody — labelled CONTESTED, never a verdict.
 
