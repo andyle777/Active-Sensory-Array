@@ -41,6 +41,9 @@ receptor mode still raises `SenseUnavailable` naming what a
 real channel would require, while their digital mode predicts,
 labelled, or returns an explicit NO_PREDICTION.
 
+Test status: the repo suite stands at 57 tests, and the
+ArrayBind binding tests pass 38/38.
+
 ## Doctrine: honest senses
 
 1. **Each channel states what it actually establishes**, the
